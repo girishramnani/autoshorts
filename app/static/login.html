@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoShorts · Sign in</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="login">
+<form id="f">
+  <div class="logo">▶</div>
+  <h1>AutoShorts</h1>
+  <p class="muted">Sign in to your automation dashboard</p>
+  <label>Username</label><input name="username" autocomplete="username" required autofocus>
+  <label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+  <p id="e" class="err small"></p>
+  <button class="primary" style="width:100%">Sign in</button>
+</form></div>
+<script>
+document.getElementById('f').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const d = Object.fromEntries(new FormData(ev.target));
+  const r = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
+  if (r.ok) location.href = '/';
+  else document.getElementById('e').textContent = (await r.json()).detail || 'Login failed';
+};
+</script></body></html>

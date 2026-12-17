@@ -1,0 +1,10 @@
+services:
+  autoshorts:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data
+      - ./client_secret.json:/app/client_secret.json:ro
+      - ./assets/music:/app/assets/music:ro
+    restart: unless-stopped

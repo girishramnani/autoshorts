@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoShorts · Dashboard</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header>
+  <div class="logo">▶</div><h1>AutoShorts</h1>
+  <span id="runningPill" class="pill">idle</span>
+  <div class="sp"></div>
+  <span id="nextRun" class="muted small"></span>
+  <button id="runBtn" class="primary">▶ Run now</button>
+  <button id="logoutBtn">Log out</button>
+</header>
+<main>
+  <aside>
+    <div id="mockBanner" class="banner" hidden>Mock mode: no real APIs are called and nothing is uploaded.</div>
+    <div class="card"><h2>Connections</h2>
+      <div class="row"><span>YouTube</span><span id="ytStatus" class="pill"></span></div>
+      <div class="row small muted" id="ytChannel"></div>
+      <div class="row"><a id="ytConnect" href="/oauth/youtube/start"><button>Connect YouTube</button></a>
+        <button id="ytDisconnect" hidden>Disconnect</button></div>
+      <div class="row"><span>Claude</span><span id="claudeStatus" class="pill"></span></div>
+      <div class="row"><span>Higgsfield</span><span id="hfStatus" class="pill"></span></div>
+      <div class="row" id="hfResetRow" hidden><span class="small muted">Topped up your credits?</span>
+        <button id="hfReset">Use Higgsfield again</button></div>
+      <div class="row"><span>Google Flow (Veo)</span><span id="veoStatus" class="pill"></span></div>
+      <div class="row" id="veoResetRow" hidden><span class="small muted">Quota or billing fixed?</span>
+        <button id="veoReset">Use Google Flow again</button></div>
+    </div>
+    <div class="card"><h2>Automation</h2>
+      <form id="settings">
+        <label class="check"><input type="checkbox" name="schedule_enabled"> Run automatically</label>
+        <label>Schedule (cron, <span id="tz"></span>)</label>
+        <input name="schedule_cron" placeholder="0 9 * * *">
+        <div class="small muted" style="margin-top:4px">"0 9 * * *" = every day at 09:00</div>
+        <label>Format</label>
+        <select name="video_format"><option value="short">Shorts (vertical 9:16)</option>
+          <option value="long">Long-form (horizontal 16:9, chapters)</option></select>
+        <label>AI video engine (tried first)</label>
+        <select name="video_engine"><option value="higgsfield">Higgsfield</option>
+          <option value="google_flow">Google Flow (Veo)</option></select>
+        <div class="small muted" style="margin-top:4px">If it runs out of credits, the other engine is used, then Claude cartoons.</div>
+        <label>Videos per run</label><input name="videos_per_run" type="number" min="1" max="5">
+        <div class="fmt-short"><label>Shots per Short</label><input name="max_shots" type="number" min="1" max="6"></div>
+        <div class="fmt-long"><label>Long-form length (minutes)</label><input name="long_minutes" type="number" min="1" max="20">
+          <label>Max AI clips per long video (cost cap)</label><input name="long_max_clips" type="number" min="4" max="150">
+          <div class="small muted" id="longCost" style="margin-top:4px"></div></div>
+        <label>Max uploads per 24 h</label><input name="max_uploads_per_day" type="number" min="1" max="20">
+        <label>Upload visibility</label>
+        <select name="privacy"><option>private</option><option>unlisted</option><option>public</option></select>
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="require_approval"> Review before upload</label>
+        <label class="check"><input type="checkbox" name="force_claude_fallback"> Claude-only mode (no AI video engines)</label>
+        <div style="margin-top:14px"><button class="primary">Save</button> <span id="savedMsg" class="small muted"></span></div>
+      </form>
+    </div>
+  </aside>
+  <section>
+    <div class="card"><h2>Runs</h2><div id="runs"><p class="muted">No runs yet. Hit “Run now”.</p></div></div>
+    <div class="card"><h2>Live log</h2><div id="log"></div></div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<script src="/static/app.js"></script>
+</body></html>
